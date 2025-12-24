@@ -1,0 +1,125 @@
+======================================================================
+ABLATION STUDY REPORT - DDoS Detection Framework
+======================================================================
+
+Timestamp: 20251224-233226
+Random Seed: 42
+Output Directory: ablation_runs/ablation-20251224-233226
+
+----------------------------------------------------------------------
+EXPERIMENTAL SETTINGS
+----------------------------------------------------------------------
+WGAN Epochs: 150
+LSTM Epochs: 80
+Batch Size: 256
+Latent Dimension: 32
+Number of Features: 6
+Training Samples: 76700
+Validation Samples: 25567
+Test Samples: 25567
+
+----------------------------------------------------------------------
+ABLATION CONFIGURATIONS
+----------------------------------------------------------------------
+Config 1: LSTM Only (No WGAN, No Attention, No PSO)
+Config 2: WGAN + LSTM (No Attention, No PSO)
+Config 3: WGAN + LSTM + Attention (No PSO)
+Config 4: Full Method (WGAN + LSTM + Attention + PSO) [Proposed]
+
+----------------------------------------------------------------------
+RESULTS SUMMARY
+----------------------------------------------------------------------
+
+                 Config  Accuracy  F1-Score  Precision   Recall      AUC      FPR      FNR
+              LSTM Only  0.948527  0.952956   0.942712 0.963426 0.990089 0.069042 0.036574
+            WGAN + LSTM  0.971721  0.973537   0.986134 0.961258 0.995360 0.015939 0.038742
+WGAN + LSTM + Attention  0.969922  0.971857   0.984285 0.959740 0.993871 0.018070 0.040260
+ Full Method (Proposed)  0.970431  0.972163   0.990843 0.954174 0.993871 0.010399 0.045826
+
+----------------------------------------------------------------------
+DETAILED METRICS PER CONFIGURATION
+----------------------------------------------------------------------
+
+Configuration: LSTM Only
+  Accuracy:  0.948527
+  F1-Score:  0.952956
+  Precision: 0.942712
+  Recall:    0.963426
+  AUC:       0.990089
+  FPR:       0.069042
+  FNR:       0.036574
+
+Configuration: WGAN + LSTM
+  Accuracy:  0.971721
+  F1-Score:  0.973537
+  Precision: 0.986134
+  Recall:    0.961258
+  AUC:       0.995360
+  FPR:       0.015939
+  FNR:       0.038742
+
+Configuration: WGAN + LSTM + Attention
+  Accuracy:  0.969922
+  F1-Score:  0.971857
+  Precision: 0.984285
+  Recall:    0.959740
+  AUC:       0.993871
+  FPR:       0.018070
+  FNR:       0.040260
+
+Configuration: Full Method (Proposed)
+  Accuracy:  0.970431
+  F1-Score:  0.972163
+  Precision: 0.990843
+  Recall:    0.954174
+  AUC:       0.993871
+  FPR:       0.010399
+  FNR:       0.045826
+
+----------------------------------------------------------------------
+IMPROVEMENT ANALYSIS
+----------------------------------------------------------------------
+
+WGAN + LSTM vs Baseline (LSTM Only):
+  Accuracy improvement: +2.32%
+  F1-Score improvement: +2.06%
+
+WGAN + LSTM + Attention vs Baseline (LSTM Only):
+  Accuracy improvement: +2.14%
+  F1-Score improvement: +1.89%
+
+Full Method (Proposed) vs Baseline (LSTM Only):
+  Accuracy improvement: +2.19%
+  F1-Score improvement: +1.92%
+
+----------------------------------------------------------------------
+LATEX TABLE (Copy to paper)
+----------------------------------------------------------------------
+
+\begin{table}[htbp]
+    \caption{Ablation Study Results}
+    \label{tab:ablation}
+    \centering
+    \begin{tabular}{@{}lccccc@{}}
+        \toprule
+        Configuration & Accuracy & F1-Score & Precision & Recall & AUC \\
+        \midrule
+        LSTM Only & 0.9485 & 0.9530 & 0.9427 & 0.9634 & 0.9901 \\
+        WGAN + LSTM & 0.9717 & 0.9735 & 0.9861 & 0.9613 & 0.9954 \\
+        WGAN + LSTM + Attention & 0.9699 & 0.9719 & 0.9843 & 0.9597 & 0.9939 \\
+        Full Method (Proposed) & 0.9704 & 0.9722 & 0.9908 & 0.9542 & 0.9939 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+----------------------------------------------------------------------
+FILES GENERATED
+----------------------------------------------------------------------
+  - ablation_runs/ablation-20251224-233226/ablation_results.csv
+  - ablation_runs/ablation-20251224-233226/ablation_report.txt
+  - ablation_runs/ablation-20251224-233226/ablation_meta.json
+  - ablation_runs/ablation-20251224-233226/wgan_convergence.png
+
+======================================================================
+END OF REPORT
+======================================================================

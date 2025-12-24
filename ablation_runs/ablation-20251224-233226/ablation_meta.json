@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "dataset_sample_fraction": 0.5,
+  "epochs_wgan": 150,
+  "epochs_lstm": 80,
+  "n_features": 6,
+  "train_size": 76700,
+  "val_size": 25567,
+  "test_size": 25567,
+  "timestamp": "20251224-233226"
+}
